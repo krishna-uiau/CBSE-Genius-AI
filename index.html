@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d19">
+<title>CBSE Genius AI</title>
+<style>
+:root{--bg:#100d19;--panel:#21172f;--panel2:#302044;--purple:#9b5de5;--text:#fff;--muted:#c8b8db}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:720px;margin:auto;padding:18px 16px 90px}.brand{display:flex;align-items:center;gap:12px;margin:6px 0 20px}.logo{background:#7135c9;padding:12px;border-radius:14px;font-size:24px}.muted{color:var(--muted);font-size:13px}
+h1{font-size:21px;margin:0}h2{font-size:19px;margin:8px 0}h3{font-size:16px;margin:4px 0}
+.card{background:var(--panel);padding:16px;border-radius:16px;margin:12px 0}.hero{background:linear-gradient(130deg,#382052,#21172f);padding:18px;border-radius:18px}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:12px;background:var(--purple);color:white;padding:12px 14px;font-weight:650;cursor:pointer}
+button.secondary{background:#38264c}button:disabled{opacity:.5}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.classbtn{padding:10px 2px;background:#38264c}.classbtn.active{background:#873fe0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.subject,.lesson{width:100%;text-align:left;margin:5px 0;background:#21172f}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1a1325;border-top:1px solid #49345d;display:flex;justify-content:center;gap:5px;padding:8px;z-index:5}
+nav button{background:transparent;padding:10px 8px;font-size:12px;flex:1}nav button.active{background:#38264c}
+select,textarea,input{width:100%;padding:12px;border-radius:10px;border:1px solid #59416e;background:#1b1426;color:white}
+textarea{min-height:90px;resize:vertical}.tag{display:inline-block;background:#49305f;color:#e8d8fa;border-radius:20px;padding:5px 9px;font-size:12px}
+.answer{background:#302044;border-radius:12px;padding:13px;margin-top:10px;line-height:1.5}
+.hidden{display:none}.progress{height:9px;background:#49345d;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:#a66bee;width:0}
+a{color:#d4b5ff}
+</style></head>
+<body><main>
+<header class="brand"><div class="logo">🎓</div><div><h1>CBSE Genius AI</h1><div class="muted">Your personal learning companion · 100% free</div></div></header>
+<section id="home" class="page">
+<div class="hero"><h2 id="welcome">Learn smarter. Score higher.</h2><p class="muted">Choose your CBSE class to get started.</p><div class="grid" id="classes"></div><div class="row"><b>Language / भाषा</b><select id="lang" style="width:145px"><option value="en">English</option><option value="hi">हिन्दी</option></select></div></div>
+<h2>Explore subjects</h2><div id="subjects"></div>
+<div id="board" class="card hidden"><div class="row"><h3>🏆 Class 10 Board Exam Zone</h3><span class="tag">Unlocked</span></div><p class="muted">Sample papers, previous 10 years' papers and mock tests.</p><button onclick="showPage('papers')">Open Board Exam Zone</button></div>
+<div id="locked" class="card"><h3>🔒 Board Exam Zone</h3><p class="muted">Available exclusively to Class 10 students. Select Class 10 to unlock.</p></div>
+</section>
+<section id="lessons" class="page hidden"><h2 id="lessonHeading">Chapter lessons</h2><p class="muted">Select a chapter to study. Content is a starter outline and will need the complete CBSE curriculum added.</p><div id="lessonList"></div></section>
+<section id="tutor" class="page hidden"><h2>🤖 AI Tutor / AI शिक्षक</h2><p class="muted">Ask a question in Hindi or English. This starter version demonstrates the interface; connect an AI backend to generate live answers.</p><textarea id="question" placeholder="Ask a CBSE question... / अपना सवाल लिखें..."></textarea><button style="margin-top:10px;width:100%" onclick="askTutor()">Ask AI Teacher</button><div id="tutorAnswer" class="answer hidden"></div></section>
+<section id="papers" class="page hidden"><h2>Class 10 Board Exam Zone</h2><span class="tag">Class 10 only</span><div class="card"><h3>📄 CBSE Sample Papers</h3><p class="muted">Subject-wise sample papers, marking schemes and answer keys.</p><p class="muted">PDF library connection required before real downloads can be provided.</p></div><div class="card"><h3>🗓 Previous 10 Years' Papers</h3><p class="muted">Browse board papers by year and subject. Availability varies by subject and exam session.</p><p class="muted">Official PDF archive integration is pending.</p></div><div class="card"><h3>⏱ Mock tests</h3><p class="muted">Practice quizzes are available in the app's quiz section.</p><button onclick="showPage('quiz')">Start a practice quiz</button></div></section>
+<section id="quiz" class="page hidden"><h2>Quick Quiz · Class 10 Maths</h2><div class="card"><h3>What is the discriminant of ax² + bx + c = 0?</h3><div id="choices"></div><button style="margin-top:12px" onclick="checkQuiz()">Check answer</button><div id="quizResult" class="muted" style="margin-top:10px"></div></div></section>
+<section id="progress" class="page hidden"><h2>Your progress</h2><div class="card"><h3 id="completedCount">0 activities completed</h3><div class="progress"><span id="progressBar"></span></div><p class="muted">Progress is saved on this device in this prototype.</p><button onclick="completeActivity()">Mark a lesson complete</button></div></section>
+</main>
+<nav><button class="active" data-page="home" onclick="showPage('home')">⌂<br>Home</button><button data-page="lessons" onclick="showPage('lessons')">▤<br>Lessons</button><button data-page="tutor" onclick="showPage('tutor')">✦<br>AI Tutor</button><button data-page="quiz" onclick="showPage('quiz')">✓<br>Quiz</button><button data-page="progress" onclick="showPage('progress')">▥<br>Progress</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+let cls=localStorage.getItem('cbseClass')||'10', lang=localStorage.getItem('cbseLang')||'en', selected='Mathematics', completed=+(localStorage.getItem('cbseCompleted')||0), quizChoice='B';
+const subjects=['Mathematics','Science','English','Hindi','Social Science'];
+const chapters10={Mathematics:['Real Numbers','Polynomials','Pair of Linear Equations','Quadratic Equations','Arithmetic Progressions','Triangles','Coordinate Geometry','Introduction to Trigonometry'],Science:['Chemical Reactions and Equations','Acids, Bases and Salts','Metals and Non-metals','Life Processes','Light – Reflection and Refraction'],English:['Reading Skills','Grammar','First Flight','Footprints Without Feet'],Hindi:['अपठित बोध','व्याकरण','क्षितिज','कृतिका'], 'Social Science':['History','Geography','Political Science','Economics']};
+function render(){
+$('classes').innerHTML=Array.from({length:10},(_,i)=>`<button class="classbtn ${cls==i+1?'active':''}" onclick="setClass('${i+1}')">${i+1}</button>`).join('');
+$('subjects').innerHTML=subjects.map(s=>`<button class="subject" onclick="openSubject('${s}')">📚 ${s} <span style="float:right">›</span></button>`).join('');
+$('board').classList.toggle('hidden',cls!=='10');$('locked').classList.toggle('hidden',cls==='10');
+$('lessonHeading').textContent=selected+' · Class '+cls;
+const chapters=cls==='10'?(chapters10[selected]||['Chapter 1 – Introduction','Chapter 2 – Important Concepts','Chapter 3 – Practice and Revision']):['Chapter 1 – Introduction','Chapter 2 – Important Concepts','Chapter 3 – Practice and Revision'];
+$('lessonList').innerHTML=chapters.map((c,i)=>`<button class="lesson" onclick="lessonTutor('${c.replace(/'/g,"")}')">📖 ${i+1}. ${c}<br><small class="muted">Concepts · Examples · Short tricks</small></button>`).join('');
+$('completedCount').textContent=completed+' activities completed';$('progressBar').style.width=Math.min(100,completed*10)+'%';
+$('choices').innerHTML=['A. b² + 4ac','B. b² − 4ac','C. a² − 4bc','D. b² − 2ac'].map((x,i)=>`<label style="display:block;padding:8px"><input type="radio" name="q" value="${'ABCD'[i]}" ${i===1?'checked':''} style="width:auto"> ${x}</label>`).join('');
+}
+function setClass(c){cls=c;localStorage.setItem('cbseClass',c);render()}
+function openSubject(s){selected=s;render();showPage('lessons')}
+function lessonTutor(ch){$('question').value='Explain '+ch+' for CBSE Class '+cls+' in '+(lang==='hi'?'Hindi':'English')+'. Include examples and short tricks.';showPage('tutor')}
+function showPage(p){if(p==='papers'&&cls!=='10'){alert('The Board Exam Zone is only for Class 10.');return}document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p))}
+function askTutor(){let q=$('question').value.trim();if(!q)return;let msg=lang==='hi'?'आपका सवाल दर्ज हो गया है। लाइव AI जवाब पाने के लिए सुरक्षित AI सर्वर कनेक्शन जोड़ना बाकी है।':'Your question has been captured. A secure AI backend still needs to be connected to generate live, step-by-step answers.';$('tutorAnswer').textContent=msg;$('tutorAnswer').classList.remove('hidden')}
+function checkQuiz(){let v=document.querySelector('input[name=q]:checked')?.value||'';$('quizResult').textContent=v==='B'?'Correct! Discriminant = b² − 4ac.':'Not quite. The correct answer is B: b² − 4ac.'}
+function completeActivity(){completed++;localStorage.setItem('cbseCompleted',completed);render()}
+$('lang').value=lang;$('lang').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('cbseLang',lang)});render();
+</script></body></html>
